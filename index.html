@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Interview Scheduler - Major Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="logo">Smart Interview Scheduler</div>
+      <div class="controls">
+        <button id="darkToggle" class="icon-btn" title="Toggle dark mode">🌓</button>
+        <button id="menuToggle" class="icon-btn mobile-only">☰</button>
+      </div>
+    </div>
+    <nav id="mainNav" class="nav">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#schedule" id="nav-schedule">Schedule</a>
+      <a href="#community">Join</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <h1>Smart Interview Scheduler</h1>
+        <p class="subtitle">Seamless interview scheduling with conflict detection & calendar view.</p>
+        <a href="#schedule" class="btn primary">Schedule an Interview</a>
+      </div>
+    </section>
+
+    <section id="services" class="section services">
+      <h2>Services</h2>
+      <div class="service-grid">
+        <article class="card">
+          <img src="https://images.pexels.com/photos/1181622/pexels-photo-1181622.jpeg" alt="">
+          <div class="card-body">
+            <h3>Interview Scheduling</h3>
+            <p class="price">₹200</p>
+            <button class="btn ghost book-btn">Book Now</button>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg" alt="">
+          <div class="card-body">
+            <h3>Calendar Sync Support</h3>
+            <p class="price">₹100</p>
+            <button class="btn ghost book-btn">Book Now</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="section process">
+      <h2>Process</h2>
+      <p>Our platform helps recruiters and candidates to create interviews and check availability in real time, with conflict detection and calendar support.</p>
+      <div class="process-box">Integrated calendar synchronization, reminders, and conflict resolution.</div>
+    </section>
+
+    <section id="schedule" class="section schedule-section">
+      <div class="schedule-header">
+        <h2>Schedule Your Interview</h2>
+        <div class="date-picker">
+          <label for="calendarDate">Choose date</label>
+          <input type="date" id="calendarDate">
+        </div>
+      </div>
+
+      <div class="schedule-grid">
+        <form id="scheduleForm" class="schedule-form card">
+          <h3>Create / Edit Interview</h3>
+
+          <label>Role / Position
+            <input id="role" required placeholder="e.g. Frontend Developer">
+          </label>
+
+          <label>Date
+            <input type="date" id="date" required>
+          </label>
+
+          <label>Start time
+            <input type="time" id="startTime" required>
+          </label>
+
+          <label>Duration (minutes)
+            <input type="number" id="duration" min="15" max="480" value="60" required>
+          </label>
+
+          <label>Interviewer (optional)
+            <input id="interviewer" placeholder="Name">
+          </label>
+
+          <label>Notes
+            <textarea id="notes" rows="3" placeholder="Notes..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Schedule Interview</button>
+            <button type="button" id="clearForm" class="btn ghost">Clear</button>
+          </div>
+          <p id="formMessage" class="small muted"></p>
+        </form>
+
+        <div class="bookings-panel card">
+          <h3>Bookings</h3>
+          <div id="dayView" class="day-view">
+            <!-- time slots will appear here -->
+          </div>
+          <div class="bookings-list-container">
+            <ul id="bookingsList" class="bookings-list"></ul>
+          </div>
+
+          <div class="bookings-actions">
+            <button id="exportBtn" class="btn ghost">Export JSON</button>
+            <button id="clearAllBtn" class="btn ghost">Clear All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community" class="section community">
+      <h2>Join Our Community</h2>
+      <form id="newsletterForm" class="newsletter card">
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <label><input type="checkbox" id="subscribe"> Subscribe me</label>
+        <button class="btn primary" type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2035 Smart Interview Scheduler</div>
+  </footer>
+
+  <!-- Edit Modal (hidden by default) -->
+  <div id="editModal" class="modal" aria-hidden="true">
+    <div class="modal-inner card">
+      <button id="closeModal" class="modal-close">✕</button>
+      <h3>Edit Booking</h3>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
